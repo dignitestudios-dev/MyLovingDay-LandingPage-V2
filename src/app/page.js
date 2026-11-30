@@ -1,69 +1,157 @@
 import Image from "next/image";
+import Link from "next/link";
+import Backdrop from "@/components/Backdrop";
+import Chapters from "@/components/Chapters";
+import CheckIn from "@/components/CheckIn";
+import Constellation from "@/components/Constellation";
+import InView from "@/components/InView";
+import { pentagonPath } from "@/components/pentagon";
+import Showcase from "@/components/Showcase";
+import Stores from "@/components/Stores";
+import Words from "@/components/Words";
+
+const statement =
+  "Some things are too important to leave in a camera roll. Your voice, your recipes, the story behind that photo. My Loving Day keeps them safe and carries your love across time.".split(
+    " ",
+  );
+
+const voices = [
+  ["I heard the app sends a loving nudge to your friends if they haven’t been active, like a digital guardian angel!", "Olivia Oliver", "On the inactivity check-in"],
+  ["Word is, you can choose exactly who gets your memories and when. It’s like creating your own legacy timeline!", "Flyn", "On choosing who receives what"],
+  ["I have heard that you can record your voice with a photo. OMG, that’s great!", "Charle", "On voice with a photo"],
+  ["Did you hear? This app can notify your friends if you go off the grid for months!", "Noah Liam", "On letting friends know"],
+];
+
+const faqs = [
+  ["What is My Loving Day?", "A secure digital platform to store and share cherished memories, heartfelt messages and final wishes with your loved ones. It helps you create a lasting legacy that brings comfort and connection."],
+  ["How do I keep my memories private?", "You control your privacy settings. Choose which memories stay completely private, which are shared only with trusted friends or family, and which are visible more broadly."],
+  ["Can I schedule when my memories are shared?", "Yes. Set an exact date and time, or have them released on meaningful occasions."],
+  ["Can family and friends help create memories?", "Yes. Invite people you trust to contribute photos, videos and notes, so a collection is built together."],
+  ["What can I store?", "Photos, videos, voice recordings, written notes and special messages."],
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main id="main">
+      <section id="top" className="hero textured">
+        <Backdrop />
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <h1>Stay close, today and long after</h1>
+            <p>
+              Keep your photos, voice notes, messages and wishes in one private place, and choose exactly who receives
+              them and when.
+            </p>
+            <Stores />
+            <a className="button" href="#features">
+              See how it works
+            </a>
+          </div>
+          <Constellation />
+        </div>
+      </section>
+
+      <section className="statement textured" aria-label="Why My Loving Day">
+        <Backdrop tone="white" />
+        <div className="statement-sticky">
+          <p className="wrap" style={{ "--n": statement.length }}>
+            {statement.map((word, i) => (
+              <span key={i} style={{ "--i": i }}>
+                {word}{" "}
+              </span>
+            ))}
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <Chapters />
+      <CheckIn />
+
+      <section id="screens" className="screens textured" aria-labelledby="screens-title">
+        <Backdrop />
+        <header className="wrap section-head">
+          <h2 id="screens-title" className="section-title">
+            A look inside
+          </h2>
+          <p>Eight screens from the app. Swipe, use the arrows, or pick one by name.</p>
+        </header>
+        <Showcase />
+      </section>
+
+      <section className="voices textured" aria-labelledby="voices-title">
+        <Backdrop tone="white" />
+        <div className="wrap">
+          <InView as="header" className="section-head">
+            <h2 id="voices-title" className="section-title">
+              <Words text="Word is getting around" />
+            </h2>
+            <p>What people are saying while they wait for the app.</p>
+          </InView>
+          <ul>
+            {voices.map(([quote, name, topic]) => (
+              <InView as="li" key={name}>
+                <blockquote>{quote}</blockquote>
+                <footer>
+                  <span className="avatar" aria-hidden="true">
+                    <svg viewBox="-24 -24 48 48">
+                      <path d={pentagonPath(21)} />
+                    </svg>
+                    {name[0]}
+                  </span>
+                  <span>
+                    <strong>{name}</strong>
+                    {topic}
+                  </span>
+                </footer>
+              </InView>
+            ))}
+          </ul>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="faq" className="faq wrap" aria-labelledby="faq-title">
+        <div>
+          <h2 id="faq-title" className="section-title">
+            Good questions
+          </h2>
+          <p>
+            Something else on your mind? <Link href="/contact">Ask us</Link>.
+          </p>
+        </div>
+        <div>
+          {faqs.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section id="get" className="closing" aria-labelledby="get-title">
+        <div className="wrap">
+          <InView className="closing-panel textured">
+            <Backdrop />
+            <div className="closing-copy">
+              <h2 id="get-title">
+                <Words text="Make today one they can keep" />
+              </h2>
+              <p>
+                My Loving Day is almost ready for your phone. Start thinking about the first photo, the first voice note,
+                and who you want to have them.
+              </p>
+              <Stores />
+              <Link className="button" href="/contact">
+                Ask us about the launch
+              </Link>
+            </div>
+            <div className="closing-phones" aria-hidden="true">
+              <Image src="/screens/splash.webp" alt="" width={896} height={1850} sizes="260px" />
+              <Image src="/screens/home.webp" alt="" width={896} height={1850} sizes="260px" />
+            </div>
+          </InView>
+        </div>
+      </section>
+    </main>
   );
 }
