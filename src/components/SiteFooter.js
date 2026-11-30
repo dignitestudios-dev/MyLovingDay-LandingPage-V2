@@ -26,7 +26,7 @@ const columns = [
 
 export default function SiteFooter() {
   return (
-    <footer className="footer textured">
+    <footer id="site-footer" className="footer textured">
       <Backdrop />
       <div className="wrap footer-grid">
         <div className="footer-brand">

@@ -73,7 +73,7 @@ export default function Home() {
           <h2 id="screens-title" className="section-title">
             A look inside
           </h2>
-          <p>Eight screens from the app. Swipe, use the arrows, or pick one by name.</p>
+          <p>Eight screens from the app. Swipe, or use the arrows.</p>
         </header>
         <Showcase />
       </section>

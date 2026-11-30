@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { email } from "@/lib/company";
 import Backdrop from "./Backdrop";
+import Contents from "./Contents";
 
 const slug = (title) =>
   title
@@ -51,8 +52,7 @@ export default function LegalPage({ title, summary, doc, other }) {
         <Backdrop tone="white" />
         <div className="wrap legal-grid">
           <nav className="legal-toc" aria-label="On this page">
-            <details open>
-              <summary>On this page</summary>
+            <Contents>
               <ol>
                 {doc.sections.map((section) => (
                   <li key={section.title}>
@@ -60,7 +60,7 @@ export default function LegalPage({ title, summary, doc, other }) {
                   </li>
                 ))}
               </ol>
-            </details>
+            </Contents>
           </nav>
           <article className="legal-body">
             <Blocks blocks={doc.intro} />
