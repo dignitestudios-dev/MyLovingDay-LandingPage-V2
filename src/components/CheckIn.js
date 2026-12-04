@@ -15,7 +15,7 @@ const steps = [
   },
   {
     title: "Your trusted people hear about it",
-    text: "If you still don’t respond, the friends you chose are told, so someone can reach out.",
+    text: "If you still don’t respond, the friends you chose are notified, so someone can reach out.",
   },
 ];
 
@@ -50,7 +50,7 @@ export default function CheckIn() {
               If you go quiet, someone notices
             </h2>
             <p>
-              The inactivity check-in is a loving safety net between you and the people you trust.
+              The optional inactivity check-in is a loving safety net between you and the people you trust.
             </p>
           </header>
           <ol className="checkin-steps">

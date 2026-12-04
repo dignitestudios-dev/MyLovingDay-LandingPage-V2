@@ -73,7 +73,7 @@ export default function Home() {
           <h2 id="screens-title" className="section-title">
             A look inside
           </h2>
-          <p>Eight screens from the app. Swipe, or use the arrows.</p>
+          <p>Swipe to explore the possibilities by being a part of the My Loving Day community.</p>
         </header>
         <Showcase />
       </section>

@@ -7,6 +7,8 @@
   --mist: #edf3fc;
   --ink: #10203d;
   --marigold: #ffb53d;
+  --font-body: var(--font-avenir);
+  --font-display: var(--font-avenir);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --phone-shadow: drop-shadow(0 30px 40px rgb(4 22 56 / 0.28));
 }
@@ -58,8 +60,7 @@
 }
 
 .section-title {
-  font-size: clamp(2.25rem, 5vw, 4rem);
-  font-stretch: 85%;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
 }
 
 .skip {
@@ -235,8 +236,7 @@
   gap: 2rem;
 }
 .hero h1 {
-  font-size: clamp(3rem, 7vw, 6rem);
-  font-stretch: 80%;
+  font-size: clamp(2.6rem, 5.6vw, 4.9rem);
   line-height: 0.94;
 }
 .hero-copy > p {
@@ -483,8 +483,7 @@
   opacity: 1;
 }
 .chapter h3 {
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  font-stretch: 90%;
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
 }
 .chapter p {
   margin-top: 1rem;
@@ -942,8 +941,7 @@
 }
 .closing h2 {
   max-width: 12ch;
-  font-size: clamp(2.6rem, 6vw, 5rem);
-  font-stretch: 80%;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
   line-height: 0.98;
 }
 .closing-copy > p {
@@ -1023,9 +1021,8 @@
 .footer-word {
   margin-top: 1.5rem;
   font-family: var(--font-display), sans-serif;
-  font-size: 12.4vw;
+  font-size: 9.6vw;
   font-weight: 800;
-  font-stretch: 80%;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
@@ -1195,8 +1192,7 @@
   background: var(--cobalt);
 }
 .page-hero h1 {
-  font-size: clamp(2.75rem, 7vw, 5rem);
-  font-stretch: 80%;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
 }
 .page-hero p {
   max-width: 34rem;
@@ -1443,7 +1439,7 @@
     text-align: center;
   }
   .hero h1 {
-    font-size: clamp(2.75rem, 12vw, 5rem);
+    font-size: clamp(2.3rem, 9.5vw, 4rem);
   }
   .hero-copy > p {
     margin: 1rem auto 1.5rem;
@@ -1534,16 +1530,33 @@
     padding-top: 6.5rem;
     background: var(--night);
   }
+  /* An explicit size, not height: 100%, which Safari resolves differently inside a grid cell
+     and so lets the lower dots spill over the heading. */
+  .checkin-visual {
+    overflow: hidden;
+    padding-bottom: 1rem;
+  }
   .checkin-visual svg {
-    height: 100%;
+    width: auto;
+    max-width: 100%;
+    height: calc(44svh - 7.5rem);
+    min-height: 9rem;
+    aspect-ratio: 400 / 390;
   }
   .checkin-head {
-    padding-top: 3rem;
-  }
-  .checkin-steps li {
-    min-height: 50svh;
-    justify-content: flex-start;
     padding-top: 2rem;
+  }
+  /* Every step takes the same stretch of scrolling and starts at the same place,
+     so the gaps between the paragraphs match whatever the text length. */
+  .checkin-steps li {
+    height: 46svh;
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 2.5rem;
+  }
+  .checkin-head > p,
+  .checkin-steps p {
+    margin-top: 0.85rem;
   }
   .checkin-steps {
     padding-bottom: 20svh;
@@ -1689,6 +1702,9 @@
     height: 100svh;
     padding-top: 5.5rem;
     padding-bottom: 1rem;
+  }
+  .checkin-visual svg {
+    height: calc(100svh - 7.5rem);
   }
   .checkin-steps li {
     min-height: 80svh;

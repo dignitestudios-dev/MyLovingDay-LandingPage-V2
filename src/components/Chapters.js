@@ -7,7 +7,7 @@ import useActiveStep from "./useActiveStep";
 const chapters = [
   {
     screen: "feed",
-    title: "Catch the day while it’s still warm",
+    title: "Catch the day while it’s still present",
     text: "Save photos, videos, written messages and voice notes as they happen. Record your voice over a picture, so the story stays with it.",
     alt: "Feed screen showing a photo post of an open book beside a cup of coffee",
   },
@@ -15,13 +15,13 @@ const chapters = [
     screen: "albums",
     title: "Give every memory a place",
     text: "Make albums for special people and milestones. Keep recipes, music and books, and a journal of the places you’ve been or plan to go.",
-    alt: "Albums screen with travel planner, recipes, music, family, books and celebrations",
+    alt: "Albums screen with Travel and Recipes albums above a list of the person’s own albums",
   },
   {
     screen: "family",
-    title: "Remember where and when",
-    text: "Each celebration keeps its date and its place. Invite family and friends to add their own photos and notes to the same story.",
-    alt: "Family album listing a birthday and a Christmas celebration with place and date",
+    title: "Tell the story around it",
+    text: "Add a title and a few words to a photo or video, with the song that goes with it, and share it with the people you choose.",
+    alt: "A Christmas dinner photo post with a song, a title and a short caption, and like, comment and share counts",
   },
   {
     screen: "home",

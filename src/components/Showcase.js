@@ -4,12 +4,12 @@ import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const screens = [
-  ["splash", "Welcome", "It opens on the five groups of five: you, and the people around you."],
+  ["splash", "Welcome", "Explore ways My Loving Day brings enrichment and joy to the days past, and ahead of us."],
   ["home", "Home", "Family trees, albums and your latest memories are one tap from the first screen."],
   ["feed", "Memory feed", "Photos and messages from your circle, with room to like and reply."],
-  ["albums", "Albums", "Travel plans, recipes, music, books and celebrations, each in its own album."],
-  ["family", "Family album", "Every celebration keeps its date and place next to the photo."],
-  ["trusted", "Trusted friends", "See who you trust, who trusts you, and which requests are waiting."],
+  ["albums", "Albums", "Travel and recipes to start with, and albums of your own for everything else."],
+  ["family", "Shared memory", "A photo, a few words and the song that goes with them, ready for your circle to like and reply."],
+  ["trusted", "Trusted friends", "Choose the friends and family closest to you, to inherit your albums and fulfil your final wishes."],
   ["menu", "Main menu", "Memorial services, the inactivity alert and your settings in one list."],
   ["memorial", "Memorial wishes", "Service type, venue, speakers, dress code and music, written down by you."],
 ];
