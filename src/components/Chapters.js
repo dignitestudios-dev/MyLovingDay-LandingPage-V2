@@ -39,7 +39,7 @@ const chapters = [
     screen: "memorial",
     title: "Leave your wishes in your own words",
     text: "Note the kind of service you’d like, the venue, the speakers and the music, so nobody has to guess on a hard day.",
-    alt: "Memorial Services screen with service type, venue, speakers, dress code and music choices",
+    alt: "Memorial Services screen with service details, three music choices, flowers, special requests, donations and reception wishes",
   },
 ];
 
