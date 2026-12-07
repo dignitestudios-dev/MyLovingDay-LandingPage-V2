@@ -8,7 +8,7 @@ const screens = [
   ["home", "Home", "Family trees, albums and your latest memories are one tap from the first screen."],
   ["feed", "Memory feed", "Photos and messages from your circle, with room to like and reply."],
   ["albums", "Albums", "Travel and recipes to start with, and albums of your own for everything else."],
-  ["family", "Shared memory", "A photo, a few words and the song that goes with them, ready for your circle to like and reply."],
+  ["family", "Shared memory", "A photo, a few words and where it happened, ready for your circle to like and reply."],
   ["trusted", "Trusted friends", "Choose the friends and family closest to you, to inherit your albums and fulfil your final wishes."],
   ["menu", "Main menu", "Memorial services, the inactivity alert and your settings in one list."],
   ["memorial", "Memorial wishes", "Service type, venue, speakers, dress code and music, written down by you."],

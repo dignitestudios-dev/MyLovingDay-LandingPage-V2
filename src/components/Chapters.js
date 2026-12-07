@@ -9,7 +9,7 @@ const chapters = [
     screen: "feed",
     title: "Catch the day while it’s still present",
     text: "Save photos, videos, written messages and voice notes as they happen. Record your voice over a picture, so the story stays with it.",
-    alt: "Feed screen showing a photo post of an open book beside a cup of coffee",
+    alt: "Feed screen with a Christmas dinner photo post below a notice that a post was reported",
   },
   {
     screen: "albums",
@@ -20,8 +20,8 @@ const chapters = [
   {
     screen: "family",
     title: "Tell the story around it",
-    text: "Add a title and a few words to a photo or video, with the song that goes with it, and share it with the people you choose.",
-    alt: "A Christmas dinner photo post with a song, a title and a short caption, and like, comment and share counts",
+    text: "Add a title and a few words to a photo or video, with where it happened, and share it with the people you choose.",
+    alt: "A Christmas dinner photo post with its location, a title and a short caption, and like, comment and share counts",
   },
   {
     screen: "home",
