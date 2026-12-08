@@ -1401,6 +1401,12 @@
   text-decoration: underline;
   overflow-wrap: anywhere;
 }
+.legal-body .legal-updated {
+  margin-top: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cobalt);
+}
 .legal-other {
   padding-top: 2rem;
   border-top: 1px solid #d6e3f8;

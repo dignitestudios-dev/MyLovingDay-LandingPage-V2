@@ -63,6 +63,9 @@ export default function LegalPage({ title, summary, doc, other }) {
             </Contents>
           </nav>
           <article className="legal-body">
+            {doc.updated && (
+              <p className="legal-updated">Last updated {doc.updated}</p>
+            )}
             <Blocks blocks={doc.intro} />
             {doc.sections.map((section) => (
               <section key={section.title} id={slug(section.title)}>
