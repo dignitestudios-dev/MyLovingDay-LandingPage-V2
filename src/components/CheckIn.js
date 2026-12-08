@@ -22,7 +22,7 @@ const steps = [
 const friends = ring(150);
 
 export default function CheckIn() {
-  const [ref, active] = useActiveStep();
+  const [ref, active] = useActiveStep({ cycle: true });
 
   return (
     <section id="check-in" className="checkin textured" ref={ref} aria-labelledby="checkin-title">
