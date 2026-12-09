@@ -5,10 +5,12 @@ import Chapters from "@/components/Chapters";
 import CheckIn from "@/components/CheckIn";
 import Constellation from "@/components/Constellation";
 import InView from "@/components/InView";
+import JsonLd from "@/components/JsonLd";
 import { pentagonPath } from "@/components/pentagon";
 import Showcase from "@/components/Showcase";
 import Stores from "@/components/Stores";
 import Words from "@/components/Words";
+import { address, description, email, name, site } from "@/lib/company";
 
 const statement =
   "Some things are too important to leave in a camera roll. Your voice, your recipes, the story behind that photo. My Loving Day keeps them safe and carries your love across time.".split(
@@ -30,9 +32,30 @@ const faqs = [
   ["What can I store?", "Photos, videos, voice recordings, written notes and special messages."],
 ];
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site}/#organization`,
+      name,
+      url: site,
+      logo: `${site}/logo.png`,
+      email,
+      address: { "@type": "PostalAddress", streetAddress: address[1], addressLocality: "Thomasville", addressRegion: "GA", postalCode: "31792", addressCountry: "US" },
+    },
+    { "@type": "WebSite", "@id": `${site}/#website`, url: site, name, description, inLanguage: "en", publisher: { "@id": `${site}/#organization` } },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <main id="main">
+      <JsonLd data={structuredData} />
       <section id="top" className="hero textured">
         <Backdrop />
         <div className="wrap hero-grid">

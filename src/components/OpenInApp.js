@@ -55,7 +55,7 @@ export default function OpenInApp({ href, label }) {
           </button>
         </form>
         <Image src="/logo.png" alt="" width={573} height={576} sizes="88px" />
-        <h1 id="get-app-title">Get My Loving Day</h1>
+        <h2 id="get-app-title">Get My Loving Day</h2>
         <p>To see the full post, open it in the My Loving Day app. The app is coming soon to the App Store and Google Play.</p>
         <Stores label={false} />
       </dialog>

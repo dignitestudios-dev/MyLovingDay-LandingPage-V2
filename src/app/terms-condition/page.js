@@ -1,10 +1,12 @@
 import LegalPage from "@/components/LegalPage";
 import doc from "@/content/terms.json";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Terms and conditions | My Loving Day",
+export const metadata = pageMeta({
+  title: "Terms and conditions",
   description: "The agreement that applies when you use My Loving Day.",
-};
+  path: "/terms-condition",
+});
 
 export default function TermsAndConditions() {
   return (

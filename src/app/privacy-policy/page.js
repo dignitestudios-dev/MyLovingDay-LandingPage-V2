@@ -1,10 +1,12 @@
 import LegalPage from "@/components/LegalPage";
 import doc from "@/content/privacy.json";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Privacy policy | My Loving Day",
+export const metadata = pageMeta({
+  title: "Privacy policy",
   description: "How My Loving Day collects, uses and shares personal information.",
-};
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicy() {
   return (

@@ -350,10 +350,10 @@
       twinkle 1.6s calc(1.6s + var(--d) * 4) ease-in-out 2;
   }
   .constellation-phone {
-    animation: phone-in 1.3s 0.5s var(--ease) backwards;
+    animation: phone-in 0.8s 0.1s var(--ease) backwards;
   }
   .hero-copy > * {
-    animation: rise 0.9s var(--ease) backwards;
+    animation: rise 0.6s var(--ease) backwards;
   }
   .hero-copy > :nth-child(2) {
     animation-delay: 0.1s;
@@ -476,7 +476,7 @@
   flex-direction: column;
   justify-content: center;
   max-width: 27rem;
-  opacity: 0.28;
+  opacity: 0.62;
   transition: opacity 0.4s;
 }
 .chapter[data-active="true"] {
@@ -643,7 +643,7 @@
   flex-direction: column;
   justify-content: center;
   max-width: 26rem;
-  opacity: 0.35;
+  opacity: 0.62;
   transition: opacity 0.4s;
 }
 .checkin-steps li[data-active="true"] {
@@ -1560,7 +1560,7 @@
     max-width: none;
     padding: 1rem 0 1rem 1.1rem;
     border-left: 3px solid rgb(255 255 255 / 0.15);
-    opacity: 0.55;
+    opacity: 0.62;
     transition:
       opacity 0.4s,
       border-color 0.4s;
@@ -2225,7 +2225,7 @@ li[data-seen="false"],
   width: 5.5rem;
   margin-inline: auto;
 }
-.get-app h1 {
+.get-app h2 {
   margin-top: 1rem;
   font-size: 1.7rem;
 }

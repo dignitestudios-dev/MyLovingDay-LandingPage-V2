@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { readPost } from "@/lib/post";
+import { shareImage } from "@/lib/seo";
 import Backdrop from "./Backdrop";
 import OpenInApp from "./OpenInApp";
 import Stores from "./Stores";
@@ -11,15 +12,17 @@ import Stores from "./Stores";
 
 export async function postMetadata({ params, searchParams }) {
   const post = readPost((await params).id, await searchParams);
-  const title = post.missing ? "Post not found | My Loving Day" : `${post.title} | My Loving Day`;
+  const title = post.missing ? "Post not found" : post.title;
   const description = post.missing ? "This post link is incorrect, has expired, or was removed." : post.caption || post.meta.text;
-  const images = post.image && !post.image.startsWith("/") ? [post.image] : undefined;
+  const own = post.image && !post.image.startsWith("/");
+  const images = own ? [{ url: post.image, alt: post.title }] : [shareImage];
   return {
     title,
     description,
-    robots: { index: false },
-    openGraph: { title, description, images, siteName: "My Loving Day" },
-    twitter: { card: images ? "summary_large_image" : "summary", title, description, images },
+    alternates: { canonical: `/posts/${encodeURIComponent((await params).id)}` },
+    robots: { index: false, follow: false },
+    openGraph: { type: "article", siteName: "My Loving Day", locale: "en_US", title: `${title} | My Loving Day`, description, images },
+    twitter: { card: "summary_large_image", title: `${title} | My Loving Day`, description, images },
   };
 }
 

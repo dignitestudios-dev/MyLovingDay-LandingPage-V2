@@ -1,6 +1,7 @@
 import localFont from "next/font/local";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import { description, name, site, tagline } from "@/lib/company";
 import "./globals.css";
 
 // Avenir Next, the typeface the app itself uses. Latin subset, converted to WOFF2.
@@ -18,13 +19,24 @@ const avenir = localFont({
 });
 
 export const metadata = {
-  title: "My Loving Day: connect with your loved ones",
-  description:
-    "Save photos, voice notes, messages and final wishes, choose who receives them and when, and let trusted friends know if you go quiet.",
+  metadataBase: new URL(site),
+  title: { default: tagline, template: `%s | ${name}` },
+  description,
+  applicationName: name,
+  keywords: ["digital legacy app", "memories app", "final wishes", "voice notes", "family photos", "inactivity check-in", "trusted contacts"],
+  authors: [{ name }],
+  creator: name,
+  publisher: name,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: name, locale: "en_US", url: "/", title: tagline, description },
+  twitter: { card: "summary_large_image", title: tagline, description },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  formatDetection: { telephone: false, address: false, email: false },
 };
 
 export const viewport = {
   themeColor: "#0253b8",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }) {

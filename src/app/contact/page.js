@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import Backdrop from "@/components/Backdrop";
 import { address, email } from "@/lib/company";
+import { pageMeta } from "@/lib/seo";
 import ContactForm from "./ContactForm";
 
-export const metadata = {
-  title: "Contact us | My Loving Day",
+export const metadata = pageMeta({
+  title: "Contact us",
   description: "Ask about the My Loving Day app, your data, or working with us.",
-};
+  path: "/contact",
+});
 
 export default function Contact() {
   return (
